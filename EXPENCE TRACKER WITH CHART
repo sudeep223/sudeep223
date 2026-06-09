@@ -1,0 +1,38 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Sample expense data
+data = {
+    "Category": ["Food", "Transport", "Rent", "Entertainment", "Utilities", "Misc"],
+    "Amount": [2500, 800, 12000, 1500, 2000, 700]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Show table
+print("Expense Data:")
+print(df)
+
+# Bar chart
+plt.figure(figsize=(8,5))
+plt.bar(df["Category"], df["Amount"], color="skyblue")
+plt.title("Monthly Expenses - Bar Chart")
+plt.xlabel("Category")
+plt.ylabel("Amount (INR)")
+plt.show()
+
+# Pie chart
+plt.figure(figsize=(6,6))
+plt.pie(df["Amount"], labels=df["Category"], autopct="%1.1f%%", startangle=140)
+plt.title("Monthly Expenses - Pie Chart")
+plt.show()
+
+# Line chart (optional: cumulative expenses)
+df["Cumulative"] = df["Amount"].cumsum()
+plt.figure(figsize=(8,5))
+plt.plot(df["Category"], df["Cumulative"], marker="o", color="green")
+plt.title("Cumulative Expenses - Line Chart")
+plt.xlabel("Category")
+plt.ylabel("Cumulative Amount (INR)")
+plt.show()
